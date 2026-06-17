@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cegielnia Pizzeria - Restauracja | Nowy Sącz</title>
+  <meta name="description" content="Prawdziwa pizza z pieca opalanego drewnem bukowym, burgery z Black Angus oraz wyśmienite dania główne w Nowym Sączu. Sprawdź pełne menu i galerię!">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Material Symbols (Google Maps Style) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" id="main-navbar">
+    <div class="navbar-container">
+      <a href="#hero" class="nav-logo">
+        <img src="logo.png" alt="Logo Cegielnia" class="logo-nav-img">
+        <span>Cegielnia Pizzeria</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#menu-section">Menu</a>
+        <a href="#popular-section">Popularne godziny</a>
+        <a href="#reviews-section">Opinie</a>
+        <a href="#contact-section">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-wrapper">
+      <img src="building_exterior.png" alt="Restauracja Cegielnia z zewnątrz" class="hero-bg-img">
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="hero-content">
+      <!-- Centered Glass Card -->
+      <div class="hero-glass-card animate-fade">
+        <div class="hero-logo-wrapper">
+          <div class="hero-logo-circle">
+            <img src="logo.png" alt="Logo Cegielnia Pizzeria" class="hero-logo-img">
+          </div>
+        </div>
+
+        <h1 class="hero-title">Cegielnia Pizzeria</h1>
+        
+        <div class="hero-rating">
+          <span class="rating-number">4,6</span>
+          <div class="stars" aria-label="Ocena 4.6 na 5 gwiazdek">
+            <span class="material-symbols-outlined fill">star</span>
+            <span class="material-symbols-outlined fill">star</span>
+            <span class="material-symbols-outlined fill">star</span>
+            <span class="material-symbols-outlined fill">star</span>
+            <span class="material-symbols-outlined half">star_half</span>
+          </div>
+          <a href="#reviews-section" class="reviews-count">(1,2K recenzji)</a>
+        </div>
+        
+        <p class="hero-subtitle">Włoska pizza z pieca opalanego drewnem bukowym, burgery ze 100% wołowiny Black Angus oraz tradycyjne dania główne w sercu Nowego Sącza przy Al. Piłsudskiego 104.</p>
+        
+        <div class="hero-status">
+          <div class="status-badge closed">
+            <span class="status-indicator"></span>
+            <span class="status-text">Zamknięte · Otwarcie w czwartek o 11:00</span>
+          </div>
+        </div>
+        
+        <div class="hero-actions">
+          <a href="#menu-section" class="hero-btn primary">
+            <span class="material-symbols-outlined">restaurant_menu</span>
+            <span>Zobacz Menu</span>
+          </a>
+          <a href="#contact-section" class="hero-btn secondary" onclick="triggerDirections(); return false;">
+            <span class="material-symbols-outlined">directions</span>
+            <span>Wyznacz trasę</span>
+          </a>
+          <a href="tel:507933319" class="hero-btn outline">
+            <span class="material-symbols-outlined">call</span>
+            <span>Zadzwoń</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-scroll-indicator">
+      <a href="#menu-section" class="scroll-btn">
+        <span class="material-symbols-outlined">expand_more</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MAIN WRAPPER (Onepage scroll container) -->
+  <main class="main-content-wrapper">
+    
+    <!-- MENU SECTION -->
+    <section class="onepage-section menu-section" id="menu-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <div class="section-tag">Nasza pełna karta dań</div>
+          <h2 class="section-title-onepage">Menu Restauracji</h2>
+          <p class="section-desc-onepage">Nasze potrawy przygotowujemy ze starannie wyselekcjonowanych, świeżych składników. Przejdź do wybranej kategorii poniżej.</p>
+        </div>
+        
+        <!-- Category Anchor Menu -->
+        <div class="menu-anchors-wrapper">
+          <a href="#category-pizza" class="menu-anchor-link active" id="anchor-pizza">
+            <span class="material-symbols-outlined">local_pizza</span>
+            <span>Pizze (36 cm)</span>
+          </a>
+          <a href="#category-burger" class="menu-anchor-link" id="anchor-burger">
+            <span class="material-symbols-outlined">lunch_dining</span>
+            <span>Burgery</span>
+          </a>
+          <a href="#category-main" class="menu-anchor-link" id="anchor-main">
+            <span class="material-symbols-outlined">dinner_dining</span>
+            <span>Dania Główne</span>
+          </a>
+          <a href="#category-sides" class="menu-anchor-link" id="anchor-sides">
+            <span class="material-symbols-outlined">restaurant</span>
+            <span>Dodatki</span>
+          </a>
+        </div>
+
+        <!-- ==================== PIZZA CATEGORY ==================== -->
+        <div class="menu-category-group" id="category-pizza">
+          <div class="category-header">
+            <div class="category-title-wrapper">
+              <span class="material-symbols-outlined">local_pizza</span>
+              <h3>Pizze (36 cm)</h3>
+            </div>
+            <p class="category-desc">Wypiekane w tradycyjnym piecu ceglanym w temperaturze 450°C na cienkim, chrupiącym cieście.</p>
+          </div>
+          
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Margherita</h3>
+                <span class="menu-item-price">32 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Marinara Di Bufalla</h3>
+                <span class="menu-item-price">38 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella di bufala, pieczone pomidory, oliwa czosnkowa, bazylia.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Belgijska</h3>
+                <span class="menu-item-price">34 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, frytki steak house, parmezan.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Capriciosa</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, szynka cotto, pieczarki.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Salmone</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos śmietankowy, mozzarella, łosoś, pomidor koktajlowy, rukola, parmezan, mascarpone.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Carbonara</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos śmietankowy, mozzarella, pancetta, jajko, cebula czerwona, pietruszka, parmezan, oliwa czosnkowa, pieprz czarny.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Tuna Bianca</h3>
+                <span class="menu-item-price">42 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos śmietankowy, mozzarella, tuńczyk, pieczone pomidory, cebula dymka, parmezan, oliwki, oliwa czosnkowa.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Pepperoni</h3>
+                <span class="menu-item-price">39 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, pepperoni salami, papryka pepperoni.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Tartufi</h3>
+                <span class="menu-item-price">42 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos śmietankowy, mozzarella, szynka parmeńska, pasta truflowa, pieczarka, oliwa, parmezan, pietruszka.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Parma</h3>
+                <span class="menu-item-price">42 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, szynka parmeńska, mascarpone, pomidor koktajlowy, rukola, parmezan.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Spianata Piccante</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, spianata piccante salami, czarne oliwki, czerwona cebula.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Frutti di mare</h3>
+                <span class="menu-item-price">42 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, krewetki, szpinak, pomidor koktajlowy, oliwa czosnkowa.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Diavola</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos śmietankowy, mozzarella, spianata piccante salami, ostra papryczka peperoncino, gorgonzola.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Nduja</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, nduja, mascarpone, pomidor suszony, szpinak.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Drwala</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, boczek, ser owczy, ogórek kiszony, oliwa czosnkowa.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Sądecka</h3>
+                <span class="menu-item-price">41 zł</span>
+              </div>
+              <p class="menu-item-desc">Sos z pomidorów, mozzarella, boczek, ser owczy, śliwka sądecka, żurawina.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED PHOTO BANNER 1 (PIZZA) -->
+        <div class="featured-banner animate-on-scroll">
+          <div class="banner-content">
+            <span class="banner-tag">Piec opalany drewnem bukowym</span>
+            <h3>Sekret puszystego brzegu i kruchego spodu</h3>
+            <p>Każda nasza pizza wypiekana jest na bazie oryginalnej receptury w tradycyjnym piecu ceglanym w temperaturze 450°C. Czas wypieku to zaledwie 90 sekund, co pozwala zachować pełną soczystość składników i tworzy charakterystyczne przypieczenia na cieście.</p>
+          </div>
+          <div class="banner-image">
+            <img src="pizza_neapolitan.png" alt="Świeża pizza prosto z pieca">
+          </div>
+        </div>
+
+        <!-- ==================== BURGERY CATEGORY ==================== -->
+        <div class="menu-category-group" id="category-burger">
+          <div class="category-header">
+            <div class="category-title-wrapper">
+              <span class="material-symbols-outlined">lunch_dining</span>
+              <h3>Burgery Black Angus</h3>
+            </div>
+            <p class="category-desc">Soczysta wołowina 100% Black Angus (200g) w chrupiącej bułce, podawana w zestawie z grubymi frytkami steak house.</p>
+          </div>
+          
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Drwal</h3>
+                <span class="menu-item-price">41 zł</span>
+              </div>
+              <p class="menu-item-desc">Panierowany ser gouda, chrupiący boczek, sałata, pomidor, ogórek konserwowy, cebula czerwona, sos firmowy.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">English</h3>
+                <span class="menu-item-price">41 zł</span>
+              </div>
+              <p class="menu-item-desc">Jajko sadzone, chrupiący boczek, grillowana pieczarka, sałata, pikantna salsa meksykańska.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Zbój</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Tradycyjny wędzony ser owczy, rukola, sałata, konfitura z żurawiny, pomidor, sos firmowy.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Lach</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Chrupiące krążki cebulowe, grillowany boczek, domowa surówka coleslaw, sałata, pomidor, sos.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Killer</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Pikantne papryczki jalapeno, chrupiące nachosy kukurydziane, sałata, pomidor, ostry sos tabasco-mayo.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Cheeseburger</h3>
+                <span class="menu-item-price">40 zł</span>
+              </div>
+              <p class="menu-item-desc">Podwójna warstwa roztopionego sera cheddar, sałata, pomidor, ogórek konserwowy, czerwona cebula, sos klasyczny.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Klasyczny</h3>
+                <span class="menu-item-price">38 zł</span>
+              </div>
+              <p class="menu-item-desc">Klasyczny burger z soczystą wołowiną, świeżą sałatą, pomidorem, ogórem konserwowym i sosem firmowym.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Italiano</h3>
+                <span class="menu-item-price">41 zł</span>
+              </div>
+              <p class="menu-item-desc">Kremowa mozzarella di bufala, aromatyczne pesto bazyliowe, rukola, pomidor, cebula czerwona, sos.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Kurczak</h3>
+                <span class="menu-item-price">39 zł</span>
+              </div>
+              <p class="menu-item-desc">Chrupiący panierowany filet z piersi kurczaka, sałata, pomidor, ogórek konserwowy, łagodny sos majonezowy.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED PHOTO BANNER 2 (INTERIOR) -->
+        <div class="featured-banner reverse animate-on-scroll">
+          <div class="banner-image">
+            <img src="pizzeria_interior.png" alt="Wnętrze Cegielnia Pizzeria">
+          </div>
+          <div class="banner-content">
+            <span class="banner-tag">Przytulne industrialne wnętrze</span>
+            <h3>Wyjątkowa atmosfera starej cegielni</h3>
+            <p>Tradycyjna czerwona cegła, surowe drewno i nastrojowe oświetlenie tworzą niepowtarzalny, ciepły klimat. Nasza restauracja to idealne miejsce na rodzinny obiad, weekendowe spotkanie z przyjaciółmi czy kameralną kolację we dwoje.</p>
+          </div>
+        </div>
+
+        <!-- ==================== DANIA GŁÓWNE ==================== -->
+        <div class="menu-category-group" id="category-main">
+          <div class="category-header">
+            <div class="category-title-wrapper">
+              <span class="material-symbols-outlined">dinner_dining</span>
+              <h3>Dania Główne</h3>
+            </div>
+            <p class="category-desc">Wyczerpujące, tradycyjne dania mięsne i rybne przygotowywane ze świeżych produktów.</p>
+          </div>
+          
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Żeberka w sosie BBQ Mississippi <small>/ 400g</small></h3>
+                <span class="menu-item-price">45 zł</span>
+              </div>
+              <p class="menu-item-desc">Żeberka wieprzowe w amerykańskim sosie BBQ, podawane z ziemniakami opiekanymi i domową surówką z białej kapusty.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Tradycyjny schab na smalcu <small>/ 200g</small></h3>
+                <span class="menu-item-price">36 zł</span>
+              </div>
+              <p class="menu-item-desc">Kotlet schabowy smażony na tradycyjnym smalcu, podawany z opiekanej ziemniakami i zasmażaną kapustą.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Polędwiczka wieprzowa <small>/ 200g</small></h3>
+                <span class="menu-item-price">45 zł</span>
+              </div>
+              <p class="menu-item-desc">Soczysta polędwiczka, sos pieprzowy, pieczarka, rozmaryn, placki ziemniaczane (3 sztuki), coleslaw z czerwonej kapusty.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Pierś z kaczki <small>/ 200g</small></h3>
+                <span class="menu-item-price">45 zł</span>
+              </div>
+              <p class="menu-item-desc">Delikatna pierś z kaczki w aromatycznym sosie wiśniowym, podawana z włoskim gnocchi oraz buraczkami.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Chrupiący kurczak panierowany <small>/ 250g</small></h3>
+                <span class="menu-item-price">36 zł</span>
+              </div>
+              <p class="menu-item-desc">Złocisty kurczak w chrupiącej panierce, frytki, sałata sezonowa z sosem winegret.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Grillowany filet z kurczaka <small>/ 250g</small></h3>
+                <span class="menu-item-price">36 zł</span>
+              </div>
+              <p class="menu-item-desc">Filet z grilla, brokuł, por, aksamitny sos śmietankowy z parmezanem, ziemniaki opiekane, sałata sezonowa, winegret.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Grillowany Łosoś <small>/ 200g</small></h3>
+                <span class="menu-item-price">45 zł</span>
+              </div>
+              <p class="menu-item-desc">Filet z łososia z grilla, sos limonkowy, ziemniaki opiekane, świeża sałata sezonowa, winegret.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== DODATKI ==================== -->
+        <div class="menu-category-group" id="category-sides">
+          <div class="category-header">
+            <div class="category-title-wrapper">
+              <span class="material-symbols-outlined">restaurant</span>
+              <h3>Dodatki i przekąski</h3>
+            </div>
+            <p class="category-desc">Idealne uzupełnienie każdego dania głównego lub burgera.</p>
+          </div>
+          
+          <div class="menu-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Ziemniaki opiekane <small>/ 200g</small></h3>
+                <span class="menu-item-price">12 zł</span>
+              </div>
+              <p class="menu-item-desc">Chrupiące ćwiartki ziemniaczków z pieca, posypane aromatycznymi ziołami ogrodowymi.</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <h3 class="menu-item-name">Frytki steak house + ketchup <small>/ 200g</small></h3>
+                <span class="menu-item-price">18 zł</span>
+              </div>
+              <p class="menu-item-desc">Grube, złociste i chrupiące frytki steak house podawane z klasycznym ketchupem.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- INTERACTIVE GALLERY & POPULAR TIMES SECTION -->
+    <section class="onepage-section popular-section" id="popular-section">
+      <div class="section-container grid-two-columns">
+        
+        <!-- Popular Times Card (Left) -->
+        <div class="popular-times-card">
+          <div class="card-header-block">
+            <span class="material-symbols-outlined icon-amber">bar_chart</span>
+            <h3>Popularne godziny</h3>
+          </div>
+          <p class="card-desc">Chcesz nas odwiedzić w lokalu? Zobacz szacunkowy ruch w poszczególnych dniach tygodnia.</p>
+          
+          <div class="day-select-container">
+            <label for="popular-day-select">Dzień tygodnia:</label>
+            <select id="popular-day-select" onchange="updatePopularTimesChart(this.value)">
+              <option value="monday">Poniedziałek</option>
+              <option value="tuesday">Wtorek</option>
+              <option value="wednesday" selected>Środa</option>
+              <option value="thursday">Czwartek</option>
+              <option value="friday">Piątek</option>
+              <option value="saturday">Sobota</option>
+              <option value="sunday">Niedziela</option>
+            </select>
+          </div>
+
+          <div class="chart-wrapper">
+            <div class="chart-container" id="popular-times-chart">
+              <!-- Słupki generowane przez JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Photos Gallery Card (Right) -->
+        <div class="photos-gallery-card">
+          <div class="card-header-block">
+            <span class="material-symbols-outlined icon-red">photo_library</span>
+            <h3>Galeria zdjęć lokalu</h3>
+          </div>
+          <p class="card-desc">Zobacz fasadę naszego budynku, klimatyczne wnętrze oraz wyśmienite potrawy. Kliknij zdjęcie, aby je powiększyć.</p>
+          
+          <div class="gallery-grid-onepage">
+            <div class="gallery-item-onepage" onclick="openLightbox('building_exterior.png', 'Restauracja z zewnątrz przy Al. Piłsudskiego 104 w Nowym Sączu')">
+              <img src="building_exterior.png" alt="Restauracja z zewnątrz">
+              <div class="hover-overlay-gallery">
+                <span class="material-symbols-outlined">zoom_in</span>
+              </div>
+            </div>
+            <div class="gallery-item-onepage" onclick="openLightbox('pizzeria_interior.png', 'Stylowe, industrialne wnętrze lokalu z czerwonej cegły')">
+              <img src="pizzeria_interior.png" alt="Wnętrze restauracji">
+              <div class="hover-overlay-gallery">
+                <span class="material-symbols-outlined">zoom_in</span>
+              </div>
+            </div>
+            <div class="gallery-item-onepage" onclick="openLightbox('pizza_neapolitan.png', 'Tradycyjna, gorąca pizza neapolitańska prosto z pieca')">
+              <img src="pizza_neapolitan.png" alt="Pizza neapolitańska">
+              <div class="hover-overlay-gallery">
+                <span class="material-symbols-outlined">zoom_in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="onepage-section reviews-section" id="reviews-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <div class="section-tag">Nasze recenzje</div>
+          <h2 class="section-title-onepage">Opinie Klientów</h2>
+          <p class="section-desc-onepage">Zobacz opinie gości, którzy spróbowali naszej prawdziwej włoskiej pizzy i dań z grilla.</p>
+        </div>
+
+        <!-- Reviews summary dashboard -->
+        <div class="reviews-summary-dashboard">
+          <div class="summary-card-left">
+            <div class="big-rating">4.6</div>
+            <div class="stars">
+              <span class="material-symbols-outlined fill text-yellow">star</span>
+              <span class="material-symbols-outlined fill text-yellow">star</span>
+              <span class="material-symbols-outlined fill text-yellow">star</span>
+              <span class="material-symbols-outlined fill text-yellow">star</span>
+              <span class="material-symbols-outlined half text-yellow">star_half</span>
+            </div>
+            <div class="total-reviews">1 245 ocen w Google Maps</div>
+          </div>
+          
+          <div class="summary-card-right">
+            <div class="summary-bar-row">
+              <span class="bar-num">5</span>
+              <div class="progress-bg"><div class="progress-fill" style="width: 82%;"></div></div>
+              <span class="bar-percent">82%</span>
+            </div>
+            <div class="summary-bar-row">
+              <span class="bar-num">4</span>
+              <div class="progress-bg"><div class="progress-fill" style="width: 10%;"></div></div>
+              <span class="bar-percent">10%</span>
+            </div>
+            <div class="summary-bar-row">
+              <span class="bar-num">3</span>
+              <div class="progress-bg"><div class="progress-fill" style="width: 5%;"></div></div>
+              <span class="bar-percent">5%</span>
+            </div>
+            <div class="summary-bar-row">
+              <span class="bar-num">2</span>
+              <div class="progress-bg"><div class="progress-fill" style="width: 2%;"></div></div>
+              <span class="bar-percent">2%</span>
+            </div>
+            <div class="summary-bar-row">
+              <span class="bar-num">1</span>
+              <div class="progress-bg"><div class="progress-fill" style="width: 1%;"></div></div>
+              <span class="bar-percent">1%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Grid -->
+        <div class="reviews-grid-onepage">
+          <!-- Review 1 -->
+          <div class="review-card-onepage">
+            <div class="review-card-header">
+              <div class="user-avatar user-1">B</div>
+              <div class="user-details-text">
+                <h4 class="username">borysczad1125</h4>
+                <div class="review-meta">
+                  <div class="stars-mini">
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                  </div>
+                  <span class="review-date">· 2 tygodnie temu</span>
+                </div>
+              </div>
+            </div>
+            <p class="review-text-content">Najlepsza pizza w mieście! Cieniutkie ciasto, świetne składniki. Sos pomidorowy rewelacja.</p>
+            <div class="review-card-footer">
+              <button class="review-action-btn" onclick="likeReview(this)">
+                <span class="material-symbols-outlined">thumb_up</span>
+                <span>Pomocna (14)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="review-card-onepage">
+            <div class="review-card-header">
+              <div class="user-avatar user-2">MK</div>
+              <div class="user-details-text">
+                <h4 class="username">Marcin Kwiatkowski</h4>
+                <div class="review-meta">
+                  <div class="stars-mini">
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                  </div>
+                  <span class="review-date">· 1 miesiąc temu</span>
+                </div>
+              </div>
+            </div>
+            <p class="review-text-content">Prawdziwy piec opalany drewnem robi różnicę. Klimatyczne wnętrze z cegły, miła obsługa.</p>
+            <div class="review-card-footer">
+              <button class="review-action-btn" onclick="likeReview(this)">
+                <span class="material-symbols-outlined">thumb_up</span>
+                <span>Pomocna (8)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="review-card-onepage">
+            <div class="review-card-header">
+              <div class="user-avatar user-3">TM</div>
+              <div class="user-details-text">
+                <h4 class="username">Tomek Mak</h4>
+                <div class="review-meta">
+                  <div class="stars-mini">
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined fill">star</span>
+                    <span class="material-symbols-outlined">star</span>
+                  </div>
+                  <span class="review-date">· 3 dni temu</span>
+                </div>
+              </div>
+            </div>
+            <p class="review-text-content">Smaczna pizza, chociaż w weekendy bywa spory ruch i trzeba chwilę poczekać na stolik. Mimo to polecam!</p>
+            <div class="review-card-footer">
+              <button class="review-action-btn" onclick="likeReview(this)">
+                <span class="material-symbols-outlined">thumb_up</span>
+                <span>Pomocna (2)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT, HOURS & MAP SECTION -->
+    <section class="onepage-section contact-section" id="contact-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <div class="section-tag">Zarezerwuj stolik lub dojedź do nas</div>
+          <h2 class="section-title-onepage">Kontakt i Lokalizacja</h2>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Details (Left Column) -->
+          <div class="contact-info-block">
+            <div class="contact-info-list">
+              
+              <!-- Address -->
+              <div class="contact-info-item clickable" onclick="copyText('Aleje Piłsudskiego 104, 33-300 Nowy Sącz', 'Skopiowano adres!')">
+                <div class="contact-info-icon bg-red">
+                  <span class="material-symbols-outlined">location_on</span>
+                </div>
+                <div class="contact-info-text">
+                  <h4>Adres Restauracji</h4>
+                  <p class="main-txt">Aleje Piłsudskiego 104</p>
+                  <p class="sub-txt">33-300 Nowy Sącz (szczegóły lokalizacji na mapie)</p>
+                </div>
+                <span class="material-symbols-outlined copy-ico">content_copy</span>
+              </div>
+
+              <!-- Phone -->
+              <a href="tel:507933319" class="contact-info-item">
+                <div class="contact-info-icon bg-blue">
+                  <span class="material-symbols-outlined">call</span>
+                </div>
+                <div class="contact-info-text">
+                  <h4>Telefon (Rezerwacje / Zamówienia na wynos)</h4>
+                  <p class="main-txt">507 933 319</p>
+                  <p class="sub-txt">Zadzwoń bezpośrednio</p>
+                </div>
+              </a>
+
+              <!-- Hours Dropdown -->
+              <div class="contact-info-item clickable" onclick="toggleHours()">
+                <div class="contact-info-icon bg-orange">
+                  <span class="material-symbols-outlined">schedule</span>
+                </div>
+                <div class="contact-info-text">
+                  <h4>Godziny Otwarcia</h4>
+                  <p class="main-txt text-red-bold">Zamknięte · Otwiera się o 11:00 w czwartek</p>
+                  <p class="sub-txt">Zwiń/Rozwiń pełny tygodniowy grafik</p>
+                  
+                  <!-- Dropdown schedule list -->
+                  <div class="hours-dropdown" id="hours-dropdown">
+                    <div class="hours-row">
+                      <span>Poniedziałek</span><span>11:00 - 22:00</span>
+                    </div>
+                    <div class="hours-row">
+                      <span>Wtorek</span><span>11:00 - 22:00</span>
+                    </div>
+                    <div class="hours-row current-day">
+                      <span>Środa (Dzisiaj)</span><span>11:00 - 22:00 (Zamknięte)</span>
+                    </div>
+                    <div class="hours-row next-day">
+                      <span>Czwartek</span><span>11:00 - 23:00</span>
+                    </div>
+                    <div class="hours-row">
+                      <span>Piątek</span><span>11:00 - 00:00</span>
+                    </div>
+                    <div class="hours-row">
+                      <span>Sobota</span><span>12:00 - 00:00</span>
+                    </div>
+                    <div class="hours-row">
+                      <span>Niedziela</span><span>12:00 - 22:00</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined expand-ico" id="hours-arrow">expand_more</span>
+              </div>
+
+              <!-- Quick action links -->
+              <div class="contact-actions">
+                <button class="action-btn-onepage" onclick="triggerDirections()">
+                  <span class="material-symbols-outlined">directions</span>
+                  <span>Wyznacz Trasę</span>
+                </button>
+                <button class="action-btn-onepage" onclick="shareRestaurant()">
+                  <span class="material-symbols-outlined">share</span>
+                  <span>Udostępnij</span>
+                </button>
+                <button class="action-btn-onepage" id="save-btn" onclick="toggleSave()">
+                  <span class="material-symbols-outlined" id="save-icon">bookmark</span>
+                  <span id="save-label">Zapisz</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Map Card Column (Right Column) -->
+          <div class="contact-map-block">
+            <div class="map-card-frame">
+              <div id="leaflet-map"></div>
+              
+              <!-- Floating Overlay on Map -->
+              <div class="map-card-overlay">
+                <h3>Cegielnia Pizzeria</h3>
+                <p>Aleje Piłsudskiego 104, Nowy Sącz</p>
+                <button class="overlay-route-btn" onclick="triggerDirections()">
+                  <span class="material-symbols-outlined">directions</span>
+                  <span>Pokaż dojazd</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo Cegielnia" class="footer-logo-img" style="height: 38px; width: auto; object-fit: contain;">
+        <h3>Cegielnia Pizzeria</h3>
+      </div>
+      <p class="footer-info">Aleje Piłsudskiego 104, 33-300 Nowy Sącz | Tel: 507 933 319</p>
+      <p class="footer-copy">© 2026 Cegielnia Pizzeria - Restauracja. Wszystkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <!-- Shared Modals / Notifications -->
+  <div class="custom-notification" id="custom-notification">
+    <span class="material-symbols-outlined" id="notification-icon">check_circle</span>
+    <span id="notification-message">Powiadomienie</span>
+  </div>
+
+  <!-- Share Modal -->
+  <div class="modal-overlay" id="share-modal" onclick="closeShareModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Udostępnij restaurację</h3>
+        <button class="close-modal-btn" onclick="closeShareModal()">&times;</button>
+      </div>
+      <p>Skopiuj link, aby podzielić się ze znajomymi:</p>
+      <div class="share-link-copy">
+        <input type="text" id="share-link-input" readonly value="https://maps.google.com/?cid=cegielniapizzerianowysacz">
+        <button onclick="copyShareLink()">Kopiuj</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox for Photos -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Custom Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
